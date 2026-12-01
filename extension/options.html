@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Link Check settings</title>
+    <link rel="icon" href="icons/32.png" />
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body>
+    <main class="card" data-state="settings">
+      <header class="band">
+        <img src="icons/48.png" alt="" class="logo" />
+        <span class="brand">Link Check</span>
+      </header>
+      <section class="body">
+        <h1>Connect to your company</h1>
+        <p class="lead" id="intro">Enter the server address and organization key from your Link Check dashboard.</p>
+        <form id="form">
+          <label for="serverUrl">Server address</label>
+          <input id="serverUrl" type="url" placeholder="https://link-check-api.vercel.app" required />
+          <label for="orgKey">Organization key</label>
+          <input id="orgKey" type="password" autocomplete="off" required />
+          <label for="deviceLabel">Device name (optional)</label>
+          <input id="deviceLabel" type="text" maxlength="100" placeholder="e.g. Front desk laptop" />
+          <p class="message" id="message" hidden></p>
+          <div class="actions">
+            <button type="submit" class="primary" id="save">Save and connect</button>
+          </div>
+        </form>
+      </section>
+      <footer class="foot">Unfamiliar links open in a secure sandbox before your browser loads them.</footer>
+    </main>
+    <script type="module" src="options.js"></script>
+  </body>
+</html>

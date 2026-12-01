@@ -1,0 +1,45 @@
+# See https://docs.docker.com/engine/reference/builder/#dockerignore-file for more about ignoring files.
+# The API image (Dockerfile.vercel) needs app/, bin/, config/, db/, lib/, public/ and the Gemfile.
+
+# Ignore git directory.
+/.git/
+/.gitignore
+
+# Ignore bundler config.
+/.bundle
+
+# Ignore all environment files.
+/.env*
+
+# Ignore all key files and local secrets.
+/config/master.key
+/config/credentials/*.key
+**/*.key
+**/*.pem
+
+# Not part of the API: the dashboard, the extension, the sandbox service and the tests.
+/docs
+/e2e
+/extension
+/sandbox
+/script
+/supabase
+/test
+node_modules/
+
+# Ignore all logfiles and tempfiles.
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+
+# Ignore storage (old local files).
+/storage
+
+# Ignore Vercel and Docker files
+/.vercel
+/.vercelignore
+/vercel.json
+/.dockerignore
+/Dockerfile*
+/compose*.yml

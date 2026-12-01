@@ -1,0 +1,7 @@
+acme:
+  owner_id: 7d6f0c1e-58a4-4f0e-9a51-2c3b4d5e6f70
+  name: Acme Corp
+  api_key: acme-test-key-0000000000000000000001
+  protected_domains: "acme-corp.test"
+  allowlist: "partner-portal.test"
+  gemini_api_key: test-gemini-key

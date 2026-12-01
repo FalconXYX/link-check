@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Link Check</title>
+    <link rel="icon" href="icons/32.png" />
+    <link rel="stylesheet" href="ui.css" />
+  </head>
+  <body>
+    <main class="card" id="card" data-state="checking">
+      <header class="band">
+        <img src="icons/48.png" alt="" class="logo" />
+        <span class="brand">Link Check</span>
+      </header>
+
+      <section class="body">
+        <div class="status">
+          <div class="spinner" id="spinner" aria-hidden="true"></div>
+          <h1 id="title">Checking this link</h1>
+        </div>
+        <p class="host" id="host"></p>
+        <p class="lead" id="lead">Opening it in a secure sandbox first. Your browser hasn't contacted this site.</p>
+
+        <ul class="reasons" id="reasons" hidden></ul>
+
+        <div class="actions" id="actions" hidden>
+          <button type="button" class="primary" id="retry" hidden>Try again</button>
+          <button type="button" class="primary" id="back">Go back</button>
+          <button type="button" class="secondary" id="open" hidden>Open anyway</button>
+          <button type="button" class="primary" id="open-link" hidden>Open link</button>
+          <button type="button" class="secondary" id="close" hidden>Close</button>
+        </div>
+      </section>
+
+      <footer class="foot" id="foot">Checked by your company's Link Check</footer>
+    </main>
+    <script type="module" src="check.js"></script>
+  </body>
+</html>

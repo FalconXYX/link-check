@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Link Check",
+  "version": "1.0.0",
+  "description": "Opens unfamiliar links in a secure sandbox first, so phishing and malware never reach your browser.",
+  "permissions": ["declarativeNetRequest", "storage", "contextMenus", "alarms"],
+  "host_permissions": ["<all_urls>"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "declarative_net_request": {
+    "rule_resources": [{ "id": "top_sites", "enabled": true, "path": "rules/top_sites.json" }]
+  },
+  "web_accessible_resources": [{ "resources": ["check.html"], "matches": ["<all_urls>"] }],
+  "content_security_policy": { "extension_pages": "script-src 'self'; object-src 'self'; frame-ancestors 'none'" },
+  "options_page": "options.html",
+  "storage": { "managed_schema": "managed_schema.json" },
+  "action": {
+    "default_title": "Link Check",
+    "default_icon": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png" }
+  },
+  "icons": { "16": "icons/16.png", "32": "icons/32.png", "48": "icons/48.png", "128": "icons/128.png" }
+}

@@ -1,0 +1,28 @@
+# Postgres. Development and test use the "db" service in compose.dev.yml; production (and the
+# local Supabase stack) gets DATABASE_URL.
+default: &default
+  adapter: postgresql
+  encoding: unicode
+  max_connections: <%= ENV.fetch("RAILS_MAX_THREADS") { 5 } %>
+
+development:
+  <<: *default
+  url: postgres://postgres:postgres@db:5432/linkcheck_development
+
+# Warning: The database defined as "test" will be erased and
+# re-generated from your development database when you run "rake".
+# Do not set this db to the same as development or production.
+test:
+  <<: *default
+  url: postgres://postgres:postgres@db:5432/linkcheck_test
+
+# Supabase's transaction pooler can hand each transaction to a different server connection, so
+# no prepared statements and no session advisory locks. No schema file either: Supabase is only
+# ever built by running the migrations, since its access rules (row-level security, grants, the
+# screenshots bucket) live in a migration that db/schema.rb can't carry. Without this, db:migrate
+# on an empty database loads db/schema.rb instead and skips them.
+production:
+  <<: *default
+  prepared_statements: false
+  advisory_locks: false
+  schema_dump: false

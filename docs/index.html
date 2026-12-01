@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sign in · Link Check</title>
+    <link rel="icon" href="icon.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <script src="vendor/supabase.js" defer></script>
+    <script src="config.js" defer></script>
+    <script src="index.js" type="module"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="top-inner">
+        <span class="brand"><img src="icon.png" alt=""><span>Link Check</span></span>
+      </div>
+    </header>
+
+    <main class="auth" id="content">
+      <span class="spinner" id="loading" role="status" aria-label="Loading"></span>
+
+      <section id="sign-in" hidden>
+        <h1>Sign in</h1>
+        <p class="lead">See every link your company's browsers checked.</p>
+        <form class="card" id="sign-in-form">
+          <div class="field">
+            <label for="sign-in-email">Email</label>
+            <input id="sign-in-email" type="email" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="sign-in-password">Password</label>
+            <input id="sign-in-password" type="password" autocomplete="current-password" required>
+          </div>
+          <p class="message" role="alert" hidden></p>
+          <button class="button primary wide" type="submit">Sign in</button>
+        </form>
+        <p class="switch">New to Link Check? <a href="#create">Create an account</a></p>
+      </section>
+
+      <section id="create" hidden>
+        <h1>Create your account</h1>
+        <p class="lead">Link Check opens unfamiliar links in a secure sandbox before your team's browsers load them.</p>
+        <form class="card" id="create-form">
+          <div class="field">
+            <label for="create-company">Company name</label>
+            <input id="create-company" autocomplete="organization" maxlength="80" required>
+          </div>
+          <div class="field">
+            <label for="create-email">Work email</label>
+            <input id="create-email" type="email" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="create-password">Password</label>
+            <input id="create-password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="create-password-hint">
+            <p class="hint" id="create-password-hint">At least 8 characters.</p>
+          </div>
+          <p class="message" role="alert" hidden></p>
+          <button class="button primary wide" type="submit">Create account</button>
+        </form>
+        <p class="switch">Already have an account? <a href="#sign-in">Sign in</a></p>
+      </section>
+
+      <section id="name-company" hidden>
+        <h1>Name your company</h1>
+        <p class="lead">Signed in as <strong id="signed-in-as"></strong>. Add your company's name to finish setting up Link Check.</p>
+        <form class="card" id="company-form">
+          <div class="field">
+            <label for="company-name">Company name</label>
+            <input id="company-name" autocomplete="organization" maxlength="80" required>
+          </div>
+          <p class="message" role="alert" hidden></p>
+          <button class="button primary wide" type="submit">Continue</button>
+        </form>
+        <p class="switch">Not you? <button class="text-button" type="button" id="switch-account">Sign out</button></p>
+      </section>
+    </main>
+  </body>
+</html>

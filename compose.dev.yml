@@ -1,0 +1,40 @@
+# Rails in a container (the Mac's own Ruby is too old), with a throwaway Postgres ("db") for the
+# unit tests and the development database. Gems are installed on first use.
+#   Unit tests:            docker compose -f compose.dev.yml run --rm web bin/rails test
+#   Rebuild db/schema.rb:  docker compose -f compose.dev.yml run --rm web bin/rails db:drop db:create db:migrate
+#   Migrate Supabase (local here; production takes its own DATABASE_URL). Always RAILS_ENV=production:
+#   it runs the migrations themselves, which carry the access rules db/schema.rb can't:
+#     docker compose -f compose.dev.yml run --rm -e RAILS_ENV=production -e SECRET_KEY_BASE_DUMMY=1 \
+#       -e DATABASE_URL=postgres://postgres:postgres@host.docker.internal:54322/postgres web bin/rails db:migrate
+#   Stop the database:     docker compose -f compose.dev.yml down
+name: linkcheck-dev
+
+services:
+  web:
+    image: ruby:3.4.13
+    working_dir: /app
+    entrypoint: ["sh", "-c", "bundle check >/dev/null 2>&1 || bundle install --quiet; exec \"$@\"", "web"]
+    command: ["bin/rails", "test"]
+    environment:
+      BUNDLE_SILENCE_ROOT_WARNING: "1"
+    volumes:
+      - .:/app
+      - linkcheck-bundle:/usr/local/bundle
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_PASSWORD: postgres
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres"]
+      interval: 1s
+      retries: 30
+    volumes:
+      - linkcheck-db:/var/lib/postgresql/data
+
+volumes:
+  linkcheck-bundle:
+  linkcheck-db:

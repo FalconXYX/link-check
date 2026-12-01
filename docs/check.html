@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Check · Link Check</title>
+    <link rel="icon" href="icon.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <script src="vendor/supabase.js" defer></script>
+    <script src="config.js" defer></script>
+    <script src="check.js" type="module"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="top-inner">
+        <a class="brand" href="checks.html"><img src="icon.png" alt=""><span>Link Check</span></a>
+        <span class="org" id="org-name"></span>
+        <nav class="nav" aria-label="Dashboard">
+          <a href="checks.html" aria-current="page">Checks</a>
+          <a href="settings.html">Settings</a>
+          <button type="button" id="sign-out">Sign out</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <a class="back" href="checks.html">← All checks</a>
+      <div id="content" aria-busy="true">
+        <div class="card summary skeleton-block">
+          <span class="skeleton" style="width: 40%; height: 22px"></span>
+          <span class="skeleton" style="width: 75%"></span>
+          <span class="skeleton" style="width: 55%"></span>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

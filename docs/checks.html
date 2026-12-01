@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Checks · Link Check</title>
+    <link rel="icon" href="icon.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <script src="vendor/supabase.js" defer></script>
+    <script src="config.js" defer></script>
+    <script src="checks.js" type="module"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="top-inner">
+        <a class="brand" href="checks.html"><img src="icon.png" alt=""><span>Link Check</span></a>
+        <span class="org" id="org-name"></span>
+        <nav class="nav" aria-label="Dashboard">
+          <a href="checks.html" aria-current="page">Checks</a>
+          <a href="settings.html">Settings</a>
+          <button type="button" id="sign-out">Sign out</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="page-head">
+        <h1>Checks</h1>
+        <p class="lead">Links your company's browsers checked, newest first. New checks appear as they happen.</p>
+      </div>
+
+      <div id="content">
+        <div class="card list" id="list" aria-busy="true">
+          <div class="list-head" aria-hidden="true">
+            <span>Verdict</span><span>Site</span><span>Main reason</span><span>Device</span><span>When</span>
+          </div>
+          <ol class="rows" id="rows" aria-label="Checks">
+            <li class="skeleton-row"><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></li>
+            <li class="skeleton-row"><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></li>
+            <li class="skeleton-row"><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></li>
+            <li class="skeleton-row"><span class="skeleton"></span><span class="skeleton"></span><span class="skeleton"></span></li>
+          </ol>
+        </div>
+
+        <section class="card empty" id="empty" hidden>
+          <img src="icon.png" alt="">
+          <h2>No checks yet</h2>
+          <p class="lead">Links your team opens show up here as soon as they're checked.</p>
+          <ol class="steps">
+            <li><span><strong>Install the extension</strong> in your company's browsers with the install policy in Settings.</span></li>
+            <li><span><strong>Add your Gemini API key</strong> in Settings.</span></li>
+            <li><span><strong>Try it:</strong> right-click any link and choose “Check this link with Link Check”.</span></li>
+          </ol>
+          <a class="button primary" href="settings.html">Open Settings</a>
+        </section>
+      </div>
+    </main>
+  </body>
+</html>

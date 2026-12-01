@@ -1,0 +1,297 @@
+# Commonly phished brands. Keys are the options for the Decisions API "brand" question.
+# domains:       registrable domains the brand really owns (exact match, no wildcards). Each one's
+#                name (paypal in paypal.com) is a brand name for the lookalike rules.
+# other_domains: domains the brand owns whose names are ordinary words (outlook.com). Official,
+#                but their names are never compared with other sites' names.
+# keywords:      brand names that, when found in someone else's domain, signal a lookalike. Ordinary
+#                words (outlook, discord, telegram) and names hidden in common words (opensea in
+#                opensearch) are left out: they match too many real sites.
+microsoft:
+  name: Microsoft
+  domains: [microsoft.com, microsoftonline.com, office365.com, onedrive.com, microsoft365.com, xbox.com, skype.com, bing.com, msn.com, hotmail.com, msauth.net, msftauth.net, aka.ms]
+  other_domains: [live.com, office.com, outlook.com, windows.com, azure.com]
+  keywords: [microsoft, office365, microsoft365, onedrive, sharepoint, hotmail]
+google:
+  name: Google
+  domains: [google.com, gmail.com, youtube.com, goo.gl, g.co, withgoogle.com, google.co.uk, google.ca, google.de, google.fr, google.es, google.it, google.nl, google.co.in, google.com.au, google.co.jp, google.com.br, google.com.mx]
+  keywords: [google, gmail]
+apple:
+  name: Apple
+  domains: [apple.com, icloud.com, me.com, mac.com, apple.co]
+  keywords: [icloud, appleid]
+amazon:
+  name: Amazon
+  domains: [amazon.com, amazon.co.uk, amazon.ca, amazon.de, amazon.fr, amazon.es, amazon.it, amazon.nl, amazon.in, amazon.co.jp, amazon.com.au, amazon.com.mx, amazon.com.br, amazon.sg, amazon.ae, amazon.sa, amazon.se, amazon.pl, amazon.com.tr, amazon.com.be, amazon.eg, amazon.cn, amazon.jobs, aboutamazon.com, a.co, amzn.to, primevideo.com]
+  other_domains: [audible.com]
+  keywords: [amazon]
+paypal:
+  name: PayPal
+  domains: [paypal.com, paypal.me, paypalobjects.com, paypal-community.com]
+  keywords: [paypal]
+docusign:
+  name: DocuSign
+  domains: [docusign.com, docusign.net]
+  keywords: [docusign]
+dropbox:
+  name: Dropbox
+  domains: [dropbox.com, db.tt, dropboxforum.com, dropbox.tech, dropboxstatic.com]
+  keywords: [dropbox]
+adobe:
+  name: Adobe
+  domains: [adobe.com, adobe.io, adobe.net, adobelogin.com, adobesign.com, echosign.com, adobedc.net, adobedtm.com, adobestats.io, adobeconnect.com]
+  other_domains: [acrobat.com]
+  keywords: [adobe]
+facebook:
+  name: Facebook / Meta
+  domains: [facebook.com, fb.com, meta.com]
+  other_domains: [messenger.com]
+  keywords: [facebook]
+instagram:
+  name: Instagram
+  domains: [instagram.com]
+  keywords: [instagram]
+whatsapp:
+  name: WhatsApp
+  domains: [whatsapp.com, whatsapp.net, wa.me]
+  keywords: [whatsapp]
+linkedin:
+  name: LinkedIn
+  domains: [linkedin.com, lnkd.in]
+  keywords: [linkedin]
+x_twitter:
+  name: X / Twitter
+  domains: [x.com, twitter.com, t.co]
+  keywords: [twitter]
+netflix:
+  name: Netflix
+  domains: [netflix.com]
+  keywords: [netflix]
+spotify:
+  name: Spotify
+  domains: [spotify.com]
+  keywords: [spotify]
+dhl:
+  name: DHL
+  domains: [dhl.com, dhl.de, dhl.co.uk]
+  keywords: []
+fedex:
+  name: FedEx
+  domains: [fedex.com]
+  keywords: [fedex]
+ups:
+  name: UPS
+  domains: [ups.com]
+  keywords: []
+usps:
+  name: USPS
+  domains: [usps.com]
+  keywords: []
+chase:
+  name: Chase
+  domains: [chase.com, chase.co.uk, jpmorganchase.com, jpmorgan.com]
+  keywords: []
+bank_of_america:
+  name: Bank of America
+  domains: [bankofamerica.com, bofa.com]
+  keywords: [bankofamerica]
+wells_fargo:
+  name: Wells Fargo
+  domains: [wellsfargo.com, wf.com]
+  keywords: [wellsfargo]
+citi:
+  name: Citi
+  domains: [citi.com, citibank.com]
+  keywords: [citibank]
+capital_one:
+  name: Capital One
+  domains: [capitalone.com]
+  keywords: [capitalone]
+american_express:
+  name: American Express
+  domains: [americanexpress.com, amex.com]
+  keywords: [americanexpress]
+us_bank:
+  name: U.S. Bank
+  domains: [usbank.com]
+  keywords: []
+hsbc:
+  name: HSBC
+  domains: [hsbc.com, hsbc.co.uk, hsbc.com.hk, hsbc.com.au, hsbc.co.in, hsbc.com.sg, hsbc.com.my, hsbc.com.cn, hsbc.com.mx, hsbc.ae, hsbc.fr, hsbc.de]
+  keywords: []
+barclays:
+  name: Barclays
+  domains: [barclays.co.uk, barclays.com, barclaycard.co.uk, barclaycardus.com, barclaysus.com]
+  keywords: [barclays]
+navy_federal:
+  name: Navy Federal Credit Union
+  domains: [navyfederal.org]
+  keywords: [navyfederal]
+stripe:
+  name: Stripe
+  domains: [stripe.com]
+  keywords: []
+square:
+  name: Square / Cash App
+  domains: [squareup.com, square.com]
+  other_domains: [cash.app]
+  keywords: [squareup, cashapp]
+venmo:
+  name: Venmo
+  domains: [venmo.com]
+  keywords: [venmo]
+zelle:
+  name: Zelle
+  domains: [zellepay.com]
+  keywords: [zellepay]
+coinbase:
+  name: Coinbase
+  domains: [coinbase.com]
+  keywords: [coinbase]
+binance:
+  name: Binance
+  domains: [binance.com, binance.us]
+  keywords: [binance]
+metamask:
+  name: MetaMask
+  domains: [metamask.io]
+  keywords: [metamask]
+crypto_com:
+  name: Crypto.com
+  domains: [crypto.com]
+  keywords: []
+ledger:
+  name: Ledger
+  domains: [ledger.com]
+  keywords: []
+okta:
+  name: Okta
+  domains: [okta.com, oktacdn.com, okta-emea.com, oktapreview.com]
+  keywords: []
+duo:
+  name: Duo Security
+  domains: [duo.com, duosecurity.com]
+  keywords: [duosecurity]
+onelogin:
+  name: OneLogin
+  domains: [onelogin.com]
+  keywords: [onelogin]
+salesforce:
+  name: Salesforce
+  domains: [salesforce.com, salesforce.org]
+  keywords: [salesforce]
+slack:
+  name: Slack
+  domains: [slack.com]
+  keywords: []
+zoom:
+  name: Zoom
+  domains: [zoom.us, zoom.com]
+  keywords: []
+webex:
+  name: Webex
+  domains: [webex.com, cisco.com]
+  keywords: []
+atlassian:
+  name: Atlassian / Jira
+  domains: [atlassian.com, atlassian.net]
+  keywords: [atlassian]
+github:
+  name: GitHub
+  domains: [github.com, github.blog, github.dev, githubstatus.com, githubassets.com]
+  keywords: [github]
+intuit:
+  name: Intuit / QuickBooks
+  domains: [intuit.com, quickbooks.com, turbotax.com]
+  keywords: [quickbooks, turbotax]
+wetransfer:
+  name: WeTransfer
+  domains: [wetransfer.com, we.tl]
+  keywords: [wetransfer]
+box:
+  name: Box
+  domains: [box.com, boxcdn.net]
+  keywords: []
+yahoo:
+  name: Yahoo / AOL
+  domains: [yahoo.com, aol.com, yahoo.co.uk, yahoo.co.jp]
+  keywords: []
+att:
+  name: AT&T
+  domains: [att.com, att.net]
+  keywords: []
+verizon:
+  name: Verizon
+  domains: [verizon.com, verizonwireless.com]
+  keywords: [verizon]
+t_mobile:
+  name: T-Mobile
+  domains: [t-mobile.com]
+  keywords: []
+comcast:
+  name: Xfinity / Comcast
+  domains: [xfinity.com, comcast.net, comcast.com]
+  keywords: [xfinity]
+ebay:
+  name: eBay
+  domains: [ebay.com, ebay.co.uk, ebay.de, ebay.ca, ebay.at, ebay.ch, ebay.fr, ebay.it, ebay.es, ebay.ie, ebay.nl, ebay.be, ebay.pl, ebay.com.au, ebay.com.hk, ebay.com.sg, ebay.com.my, ebay.ph, ebay.us]
+  keywords: []
+walmart:
+  name: Walmart
+  domains: [walmart.com]
+  keywords: [walmart]
+steam:
+  name: Steam
+  domains: [steampowered.com, steamcommunity.com]
+  keywords: [steampowered, steamcommunity]
+discord:
+  name: Discord
+  domains: [discord.com, discord.gg, discordapp.com]
+  keywords: []
+telegram:
+  name: Telegram
+  domains: [telegram.org, t.me]
+  keywords: []
+norton:
+  name: Norton
+  domains: [norton.com]
+  keywords: []
+mcafee:
+  name: McAfee
+  domains: [mcafee.com]
+  keywords: [mcafee]
+irs:
+  name: IRS
+  domains: [irs.gov]
+  keywords: []
+santander:
+  name: Santander
+  domains: [santander.com, santander.co.uk, santander.com.br, santander.com.mx, santander.cl, santander.com.ar, santander.com.uy, santander.pl, santander.de, santander.pt, santander.no, santander.se, santander.fi, santander.dk, santander.nl, santander.be, santander.at, bancosantander.es, santanderbank.com, santanderconsumer.com]
+  keywords: [santander]
+allegro:
+  name: Allegro
+  domains: [allegro.pl, allegrolokalnie.pl]
+  keywords: [allegrolokalnie]
+kraken:
+  name: Kraken
+  domains: [kraken.com]
+  keywords: []
+roblox:
+  name: Roblox
+  domains: [roblox.com]
+  keywords: [roblox]
+trezor:
+  name: Trezor
+  domains: [trezor.io]
+  keywords: []
+trust_wallet:
+  name: Trust Wallet
+  domains: [trustwallet.com]
+  keywords: [trustwallet]
+opensea:
+  name: OpenSea
+  domains: [opensea.io]
+  keywords: []
+exodus:
+  name: Exodus
+  domains: [exodus.com]
+  keywords: [exoduswallet]

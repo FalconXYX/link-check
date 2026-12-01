@@ -1,0 +1,16 @@
+# Only the Rails API goes to Vercel. Keys never leave this machine: config/extension_key.pem
+# signs the extension.
+docs/
+e2e/
+extension/
+sandbox/
+test/
+tmp/
+log/
+storage/
+node_modules
+.env*
+supabase/.temp
+.vercel
+*.pem
+*.key

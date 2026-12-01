@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Settings · Link Check</title>
+    <link rel="icon" href="icon.png" type="image/png">
+    <link rel="stylesheet" href="style.css">
+    <script src="vendor/supabase.js" defer></script>
+    <script src="config.js" defer></script>
+    <script src="settings.js" type="module"></script>
+  </head>
+  <body>
+    <header class="top">
+      <div class="top-inner">
+        <a class="brand" href="checks.html"><img src="icon.png" alt=""><span>Link Check</span></a>
+        <span class="org" id="org-name"></span>
+        <nav class="nav" aria-label="Dashboard">
+          <a href="checks.html">Checks</a>
+          <a href="settings.html" aria-current="page">Settings</a>
+          <button type="button" id="sign-out">Sign out</button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <div class="page-head">
+        <h1>Settings</h1>
+      </div>
+
+      <div id="content" aria-busy="true">
+        <div class="card skeleton-block" id="loading">
+          <span class="skeleton" style="width: 30%; height: 18px"></span>
+          <span class="skeleton" style="width: 80%"></span>
+          <span class="skeleton" style="height: 120px"></span>
+          <span class="skeleton" style="width: 60%"></span>
+        </div>
+
+        <div class="stack" id="settings" hidden>
+          <section class="card panel" id="install">
+            <h2>Install the extension</h2>
+            <p class="lead">Add this policy to Chrome and Edge with your device management. It installs Link Check, connects it to your company and turns off link preloading.</p>
+            <div class="fields">
+              <div class="field">
+                <div class="field-head">
+                  <label for="policy">Install policy</label>
+                  <button class="button secondary small" type="button" data-copy="policy">Copy</button>
+                </div>
+                <textarea class="code" id="policy" readonly wrap="off" spellcheck="false"></textarea>
+              </div>
+              <div class="field">
+                <label for="org-key">Organization key</label>
+                <div class="copy-row">
+                  <input class="mono" id="org-key" readonly spellcheck="false">
+                  <button class="button secondary" type="button" data-copy="org-key">Copy</button>
+                </div>
+                <p class="hint">For a browser set up by hand, paste it into the extension's settings.</p>
+              </div>
+              <div class="field">
+                <a class="button secondary" id="download" download="linkcheck.crx">Download the extension</a>
+              </div>
+            </div>
+          </section>
+
+          <section class="card panel" id="company">
+            <h2>Company</h2>
+            <form class="fields" id="settings-form">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="company-name">Company name</label>
+                  <input id="company-name" autocomplete="organization" maxlength="80" required>
+                  <p class="hint">Pages pretending to be this company's sign-in are blocked.</p>
+                </div>
+                <div class="field">
+                  <label for="gemini-key">Gemini API key</label>
+                  <input id="gemini-key" type="password" autocomplete="off" spellcheck="false">
+                  <p class="hint">Create one at <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">aistudio.google.com/apikey</a>.</p>
+                </div>
+                <div class="field">
+                  <label for="protected-domains">Company domains</label>
+                  <textarea class="mono" id="protected-domains" rows="5" spellcheck="false" placeholder="acme.com&#10;acme.okta.com"></textarea>
+                  <p class="hint">One per line. Never checked. Lookalikes of these are blocked.</p>
+                </div>
+                <div class="field">
+                  <label for="allowlist">Always allowed sites</label>
+                  <textarea class="mono" id="allowlist" rows="5" spellcheck="false" placeholder="partner-portal.com"></textarea>
+                  <p class="hint">One per line. Opened without a check.</p>
+                </div>
+              </div>
+              <div class="message" id="save-message" role="status" hidden></div>
+              <div class="form-actions">
+                <button class="button primary" type="submit" id="save">Save settings</button>
+              </div>
+            </form>
+          </section>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>

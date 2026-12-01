@@ -1,0 +1,93 @@
+#!/usr/bin/env bash
+# Packs extension/ into a signed .crx that browsers force-install from GitHub Pages (no Web Store).
+#   CHROMIUM_PATH=/path/to/chrome bin/pack-extension      then commit docs/extension/
+# The packed copy gets a new version, 1.<YYDDD>.<HHMM> in UTC, and the Pages update URL:
+# force-installed browsers fetch updates only from the update_url inside the package.
+# Chrome signs it with config/extension_key.pem (git-ignored). Keep a backup of that key: the
+# extension ID comes from it, and a new key would leave installed browsers on the old ID.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+UPDATE_URL=https://falconxyx.github.io/link-check/extension/update.xml
+CRX_URL=https://falconxyx.github.io/link-check/extension/linkcheck.crx
+OUT=docs/extension
+KEY=config/extension_key.pem
+
+: "${CHROMIUM_PATH:?set CHROMIUM_PATH to a Chrome or Chromium binary}"
+[ -x "$CHROMIUM_PATH" ] || { echo "CHROMIUM_PATH isn't a program: $CHROMIUM_PATH" >&2; exit 1; }
+[ -f "$KEY" ] || { echo "$KEY is missing. Restore it from your backup: the extension ID comes from it." >&2; exit 1; }
+
+# Chrome only installs a version higher than the one it has, and rejects leading zeros.
+read -r YYDDD HHMM <<<"$(date -u '+%y%j %H%M')"
+YYDDD=$((10#$YYDDD)) HHMM=$((10#$HHMM))
+VERSION="1.$YYDDD.$HHMM"
+OLD=$(sed -n "s/.*<updatecheck .* version='\([0-9.]*\)'.*/\1/p" "$OUT/update.xml" 2>/dev/null || true)
+version_pattern='^1\.([0-9]+)\.([0-9]+)$'
+if [[ "$OLD" =~ $version_pattern ]] &&
+   (( 10#${BASH_REMATCH[1]} * 10000 + 10#${BASH_REMATCH[2]} >= YYDDD * 10000 + HHMM )); then
+  echo "$OUT/update.xml already has version $OLD. Wait a minute, then pack again." >&2
+  exit 1
+fi
+
+WORK=$(mktemp -d)
+trap 'rm -rf "$WORK"' EXIT
+
+# A copy without what Chrome leaves out or writes locally (hidden files, backups, _metadata),
+# stamped with the version and update URL.
+cp -R extension "$WORK/linkcheck"
+find "$WORK/linkcheck" -mindepth 1 \( -name '.*' -o -name '*~' -o -name _metadata \) -prune -exec rm -rf {} +
+ruby --disable=gems,rubyopt -rjson -e '
+  path, version, update_url = ARGV
+  manifest = JSON.parse(File.read(path, encoding: "UTF-8"))
+  File.write(path, JSON.pretty_generate(manifest.merge("version" => version, "update_url" => update_url)) + "\n")
+' "$WORK/linkcheck/manifest.json" "$VERSION" "$UPDATE_URL"
+
+# Its own profile, so packing never hands off to (or waits on) a browser that's already open.
+"$CHROMIUM_PATH" --headless=new --no-message-box --user-data-dir="$WORK/profile" \
+  --pack-extension="$WORK/linkcheck" --pack-extension-key="$PWD/$KEY" >/dev/null 2>&1 || true
+[ -f "$WORK/linkcheck.crx" ] || { echo "Chrome didn't produce a .crx" >&2; exit 1; }
+
+# The extension ID as the package declares it: crx_id in the CRX3 header's signed data.
+ID=$(ruby --disable=gems,rubyopt -e '
+  crx = File.binread(ARGV[0])
+  abort "not a CRX3 package" unless crx[0, 4] == "Cr24" && crx[4, 4].unpack1("V") == 3
+  # Length-delimited protobuf fields by number: the only kind the CRX3 header has.
+  fields = lambda do |data|
+    found = Hash.new { |hash, number| hash[number] = [] }
+    pos = 0
+    varint = lambda do
+      value = shift = 0
+      loop do
+        byte = data.getbyte(pos)
+        pos += 1
+        value |= (byte & 0x7f) << shift
+        shift += 7
+        break if byte < 0x80
+      end
+      value
+    end
+    while pos < data.bytesize
+      key = varint.call
+      abort "unexpected field in the CRX header" unless key & 7 == 2
+      length = varint.call
+      found[key >> 3] << data.byteslice(pos, length)
+      pos += length
+    end
+    found
+  end
+  signed_data = fields.call(crx[12, crx[8, 4].unpack1("V")])[10000].first
+  print fields.call(signed_data)[1].first.unpack1("H*").tr("0-9a-f", "a-p")
+' "$WORK/linkcheck.crx")
+
+mkdir -p "$OUT"
+mv "$WORK/linkcheck.crx" "$OUT/linkcheck.crx"
+chmod 644 "$OUT/linkcheck.crx" # Chrome writes it owner-only
+cat > "$OUT/update.xml" <<XML
+<?xml version='1.0' encoding='UTF-8'?>
+<gupdate xmlns='http://www.google.com/update2/response' protocol='2.0'>
+  <app appid='$ID'>
+    <updatecheck codebase='$CRX_URL' version='$VERSION' />
+  </app>
+</gupdate>
+XML
+echo "Packed $OUT/linkcheck.crx: version $VERSION, extension ID $ID, updates from $UPDATE_URL."

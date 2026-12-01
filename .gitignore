@@ -1,0 +1,43 @@
+# Secrets: never commit.
+# config/extension_key.pem signs the extension, and the extension ID comes from it, so keep a backup.
+.env*
+/.gemini_key
+*.key
+*.pem
+
+# Deploy tools' local state (project links, linked-project cache)
+.vercel
+/supabase/.temp
+/supabase/.branches
+
+# Ruby and Rails
+/.bundle
+/vendor/bundle
+/coverage
+/.byebug_history
+/log/*
+/tmp/*
+/storage/*
+
+# Browser extension
+# Chrome writes _metadata into the folder when it loads the unpacked extension.
+/extension/_metadata
+# Chrome's own "Pack extension" button writes its output next to the folder.
+/extension.crx
+# docs/extension/linkcheck.crx and update.xml stay committed: GitHub Pages serves them,
+# and only bin/pack-extension (with the private key) can make them.
+
+# End-to-end tests
+node_modules/
+/e2e/results
+/e2e/test-results
+/e2e/playwright-report
+/e2e/blob-report
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*~

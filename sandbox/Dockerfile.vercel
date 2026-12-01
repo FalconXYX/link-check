@@ -1,0 +1,35 @@
+# syntax=docker/dockerfile:1
+# Link Check sandbox: opens untrusted links in a throwaway Chromium and reports what each page showed.
+# Chromium's only way out is smokescreen on 127.0.0.1:4750, which refuses private and loopback
+# addresses. The image holds no data and no keys; SANDBOX_TOKEN arrives as an environment variable.
+FROM golang:1.26-alpine AS smokescreen
+RUN apk add --no-cache git \
+ && CGO_ENABLED=0 go install github.com/stripe/smokescreen@v1.0.1
+
+FROM ruby:3.4.13-slim AS gems
+RUN apt-get update -qq \
+ && apt-get install -y --no-install-recommends build-essential \
+ && rm -rf /var/lib/apt/lists/*
+WORKDIR /app
+COPY Gemfile Gemfile.lock ./
+RUN bundle install --jobs 4 && rm -rf /usr/local/bundle/cache
+
+FROM ruby:3.4.13-slim
+# The user agent in start.sh carries the installed major version, read here so a failed read
+# stops the build rather than the running sandbox.
+RUN apt-get update -qq \
+ && DEBIAN_FRONTEND=noninteractive apt-get -y upgrade \
+ && apt-get install -y --no-install-recommends chromium dumb-init ca-certificates \
+      fonts-liberation fonts-noto-core fonts-noto-color-emoji fonts-noto-cjk \
+ && rm -rf /var/lib/apt/lists/* \
+ && useradd --create-home --uid 10001 sandbox \
+ && chromium --version | sed -n 's/^Chromium \([0-9][0-9]*\)\..*/\1/p' > /etc/chromium-major \
+ && test -s /etc/chromium-major
+COPY --from=smokescreen /go/bin/smokescreen /usr/local/bin/smokescreen
+COPY --from=gems /usr/local/bundle /usr/local/bundle
+WORKDIR /app
+COPY Gemfile Gemfile.lock config.ru visit.rb start.sh ./
+USER sandbox
+ENV PORT=8080
+EXPOSE 8080
+ENTRYPOINT ["dumb-init", "--", "/app/start.sh"]

@@ -1,0 +1,53 @@
+# The end-to-end test stack, started and stopped by e2e/run.sh: the api and the sandbox built as they
+# run on Vercel, against the local Supabase on this Mac. Secrets come from the environment (run.sh
+# reads them from .env); E2E_SUPABASE_* are the local Supabase's keys.
+name: linkcheck-e2e
+
+services:
+  api:
+    build: { context: ., dockerfile: Dockerfile.vercel }
+    container_name: linkcheck-e2e-api
+    ports: ["127.0.0.1:3000:3000"]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    environment:
+      PORT: "3000"
+      FORCE_SSL: "false"
+      RAILS_MAX_THREADS: "16" # seven test browsers check links at the same time
+      DATABASE_URL: postgresql://postgres:postgres@host.docker.internal:54322/postgres
+      SUPABASE_URL: http://host.docker.internal:54321
+      SUPABASE_PUBLISHABLE_KEY: ${E2E_SUPABASE_PUBLISHABLE_KEY:?run e2e/run.sh}
+      SUPABASE_SECRET_KEY: ${E2E_SUPABASE_SECRET_KEY:?run e2e/run.sh}
+      SANDBOX_URL: http://sandbox:8080
+      SANDBOX_TOKEN: ${SANDBOX_TOKEN:?}
+      SECRET_KEY_BASE: ${SECRET_KEY_BASE:?}
+      AR_ENCRYPTION_PRIMARY_KEY: ${AR_ENCRYPTION_PRIMARY_KEY:?}
+      AR_ENCRYPTION_DETERMINISTIC_KEY: ${AR_ENCRYPTION_DETERMINISTIC_KEY:?}
+      AR_ENCRYPTION_KEY_DERIVATION_SALT: ${AR_ENCRYPTION_KEY_DERIVATION_SALT:?}
+      CRON_SECRET: ${CRON_SECRET:?}
+      DASHBOARD_ORIGINS: http://127.0.0.1:8765
+    healthcheck:
+      test: ["CMD", "ruby", "-rnet/http", "-e", "exit Net::HTTP.get_response(URI('http://127.0.0.1:3000/up')).is_a?(Net::HTTPSuccess)"]
+      interval: 10s
+      start_period: 120s
+      start_interval: 1s
+
+  sandbox:
+    build: { context: sandbox, dockerfile: Dockerfile.vercel }
+    container_name: linkcheck-e2e-sandbox
+    environment:
+      SANDBOX_TOKEN: ${SANDBOX_TOKEN:?}
+      # Lets the sandbox's proxy reach the fake sites on this Mac: Docker Desktop's host-gateway range.
+      SMOKESCREEN_EXTRA_ARGS: --allow-range=192.168.65.0/24
+    # The fake sites the tests have the sandbox open (e2e/sites/server.mjs).
+    extra_hosts:
+      - m365-login.secure-docs.test:host-gateway
+      - harmless-recipes.test:host-gateway
+      - auto-download.test:host-gateway
+      - spring-sale.test:host-gateway
+      # A private address the proxy refuses, so checks of this site come back suspicious.
+      - private-net.test:10.255.255.1
+    healthcheck:
+      test: ["CMD", "ruby", "-rnet/http", "-e", "exit Net::HTTP.get_response(URI('http://127.0.0.1:8080/up')).is_a?(Net::HTTPSuccess)"]
+      interval: 10s
+      start_period: 60s
+      start_interval: 1s

@@ -1,0 +1,8 @@
+{
+  "type": "object",
+  "properties": {
+    "serverUrl": { "title": "Link Check server URL", "type": "string" },
+    "orgKey": { "title": "Organization key", "type": "string" },
+    "deviceLabel": { "title": "Device label shown to admins", "type": "string" }
+  }
+}
