@@ -87,7 +87,8 @@ The API's environment on Vercel:
 | Variable | What it is |
 |---|---|
 | `DATABASE_URL` | Supabase Postgres through the transaction pooler |
-| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY` | the Supabase project, for checking dashboard sessions and uploading screenshots |
+| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` | the Supabase project and its publishable key, for checking dashboard sessions |
+| `SUPABASE_SECRET_KEY` | the project's `service_role` key, for storing and deleting screenshots |
 | `SANDBOX_URL`, `SANDBOX_TOKEN` | the sandbox and the token it requires (32 characters or more; the sandbox gets the same one) |
 | `CRON_SECRET` | the token Vercel Cron sends to `/cron/daily` |
 | `DASHBOARD_ORIGINS` | the dashboard's origin, allowed to call the admin API |
