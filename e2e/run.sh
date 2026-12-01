@@ -7,6 +7,7 @@
 #   e2e/run.sh [--last-failed]
 set -euo pipefail
 cd "$(dirname "$0")/.."
+ROOT=$PWD
 mkdir -p e2e/results
 LOG="$PWD/e2e/results/stack.log" # setup output, shown when a step fails
 : > "$LOG"
@@ -30,7 +31,7 @@ E2E_SUPABASE_ANON_KEY=$(local_value ANON_KEY)
 E2E_SUPABASE_SECRET_KEY=$(local_value SERVICE_ROLE_KEY)
 export E2E_SUPABASE_URL E2E_SUPABASE_PUBLISHABLE_KEY E2E_SUPABASE_ANON_KEY E2E_SUPABASE_SECRET_KEY
 
-compose() { docker compose -f compose.e2e.yml "$@"; }
+compose() { docker compose -f "$ROOT/compose.e2e.yml" "$@"; } # an absolute path: the tests run from e2e/
 quiet() { "$@" >> "$LOG" 2>&1 || { tail -n 40 "$LOG" >&2; echo "Failed: $* (full output in $LOG)" >&2; return 1; }; }
 
 pids=()
