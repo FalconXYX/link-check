@@ -7,9 +7,9 @@
 // for days when the server says so, otherwise allowed in that tab for two minutes.
 
 const DEFAULT_SERVER_URL = "https://link-check-api.vercel.app";
-// The admin dashboard. github.io is a host where anyone can publish, so without its own rule
-// every dashboard page would wait for a check.
-const DASHBOARD_PAGES = "^https?://falconxyx\\.github\\.io/link-check([/?#]|$)";
+// The admin dashboard, at parthjain.ca and at the github.io address that redirects there. github.io is
+// a host where anyone can publish, so without its own rule every dashboard page would wait for a check.
+const DASHBOARD_PAGES = "^https?://(falconxyx\\.github\\.io|parthjain\\.ca)/link-check([/?#]|$)";
 const RULE = {
   INTERCEPT_ALL: 1000, // priority 1: every http(s) top-level navigation, form posts included
   TRUSTED_DOMAINS: 1001, // priority 2: domains that passed a check recently
@@ -505,10 +505,22 @@ chrome.runtime.onInstalled.addListener(async (details) => {
     await chrome.storage.session.remove("allowExpiry");
   });
   const state = await boot();
-  // Managed installs are set up by IT, so the employee isn't shown the settings page.
-  const { managed } = await getSettings();
-  if (details.reason === "install" && !state.configured && !managed) chrome.runtime.openOptionsPage();
+  // Managed installs are set up by IT, so the employee isn't shown the settings page. Chrome hands a
+  // force-installed extension its policy a couple of seconds after installing it, so wait for it first.
+  if (details.reason !== "install" || state.configured || (await managedWithin(10000))) return;
+  // Someone may have opened the settings and connected it in the meantime.
+  const { orgKey } = await getSettings();
+  if (!orgKey) chrome.runtime.openOptionsPage();
 });
+
+async function managedWithin(ms) {
+  const end = Date.now() + ms;
+  for (;;) {
+    const { managed } = await getSettings();
+    if (managed || Date.now() >= end) return managed;
+    await new Promise((resolve) => setTimeout(resolve, 500));
+  }
+}
 
 chrome.runtime.onStartup.addListener(() => {
   chrome.alarms.create("refresh", { periodInMinutes: 60 });

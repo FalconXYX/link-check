@@ -1,6 +1,6 @@
 <?xml version='1.0' encoding='UTF-8'?>
 <gupdate xmlns='http://www.google.com/update2/response' protocol='2.0'>
   <app appid='onoabakopomlemippcioahjfjfaaefgh'>
-    <updatecheck codebase='https://falconxyx.github.io/link-check/extension/linkcheck.crx' version='1.26335.1901' />
+    <updatecheck codebase='https://falconxyx.github.io/link-check/extension/linkcheck.crx' version='1.26335.1943' />
   </app>
 </gupdate>

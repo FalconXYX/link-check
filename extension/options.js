@@ -18,8 +18,13 @@ async function load() {
   const status = await chrome.runtime.sendMessage({ type: "status" }).catch(() => null);
   const local = await chrome.storage.local.get(["serverUrl", "deviceLabel"]);
   const settings = status?.settings || {};
-  el("serverUrl").value = settings.serverUrl || local.serverUrl || "";
-  el("deviceLabel").value = settings.deviceLabel || local.deviceLabel || "";
+  // The worker can take a couple of seconds to answer, so what the person typed meanwhile stays,
+  // unless IT manages these settings.
+  const fill = (id, value) => {
+    if (settings.managed || !el(id).value) el(id).value = value;
+  };
+  fill("serverUrl", settings.serverUrl || local.serverUrl || "");
+  fill("deviceLabel", settings.deviceLabel || local.deviceLabel || "");
   if (settings.managed) {
     ["serverUrl", "orgKey", "deviceLabel"].forEach((id) => (el(id).readOnly = true));
     el("orgKey").value = "••••••••••••";

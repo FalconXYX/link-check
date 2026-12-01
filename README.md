@@ -2,7 +2,7 @@
 
 Checks unfamiliar links in a company's browsers before they open: a sandboxed browser on the server visits each one first, and the employee's browser loads it only if it's safe.
 
-Live at **https://falconxyx.github.io/link-check/**.
+Live at **https://parthjain.ca/link-check/**.
 
 ---
 
